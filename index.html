@@ -7,7 +7,7 @@
 <style>
 body {
  margin: 0;
- overflow: hidden;
+ min-height: 100vh;
  font-family: Arial, sans-serif;
  background: linear-gradient(to bottom, #87d8ff 0%, #b8f0ff 60%, #7ecf75 100%);
 }
@@ -81,6 +81,8 @@ body {
 .menu {
  text-align: center;
  margin-top: 60px;
+ position: relative;
+ z-index: 2;
 }
 button {
  padding: 15px 35px;
@@ -96,14 +98,82 @@ button {
 button:hover {
  background: #3ea751;
 }
+/* Mini Games */
+#miniGames {
+ display: none;
+ text-align: center;
+ position: relative;
+ z-index: 2;
+ max-width: 600px;
+ margin: 20px auto;
+ padding: 0 20px 220px;
+}
+#miniGames h2 {
+ color: #1f6f3b;
+ font-size: 36px;
+ text-shadow: 2px 2px #ffffff;
+}
+.game-card {
+ background: white;
+ border-radius: 15px;
+ padding: 20px;
+ margin: 15px 0;
+ box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.game-card h3 {
+ margin: 0 0 10px;
+ color: #1f6f3b;
+ font-size: 26px;
+}
+.game-card p {
+ margin: 0 0 15px;
+ color: #333;
+ font-size: 18px;
+}
+.game-card a {
+ display: inline-block;
+ padding: 12px 30px;
+ border-radius: 15px;
+ font-size: 20px;
+ font-weight: bold;
+ background: #58c768;
+ color: white;
+ text-decoration: none;
+}
+.game-card a:hover {
+ background: #3ea751;
+}
+.back-button {
+ background: #ffffff;
+ color: #1f6f3b;
+}
 </style>
 </head>
 <body>
 <h1 class="title">Frogtastic Games!</h1>
-<div class="menu">
- <button>Play</button>
- <button>Mini Games</button>
+<div class="menu" id="mainMenu">
+ <button onclick="window.location.href='https://lckrvt.github.io/Franny-frog-house/'">Play</button>
+ <button onclick="showMiniGames()">Mini Games</button>
  <button>Settings</button>
+</div>
+
+<!-- Mini Games -->
+<div id="miniGames">
+ <h2>Mini Games</h2>
+
+ <div class="game-card">
+  <h3>🐸 Franny Frog House 3D</h3>
+  <p>Help Franny clean the house! Do 6 chores in 120 seconds and earn coins.</p>
+  <a href="https://lckrvt.github.io/Franny-frog-house/" target="_blank" rel="noopener">Play Franny Frog House</a>
+ </div>
+
+ <div class="game-card">
+  <h3>🧁 Katie's Cakes</h3>
+  <p>Bake cakes for your frog customers! Collect the ingredients, bake, decorate and get a star review.</p>
+  <a href="https://lckrvt.github.io/Katies-Cakies/" target="_blank" rel="noopener">Play Katie's Cakes</a>
+ </div>
+
+ <button class="back-button" onclick="showMenu()">← Back to Menu</button>
 </div>
 
 <!-- Frog Left -->
@@ -129,5 +199,16 @@ button:hover {
 
 <!-- Pond -->
 <div class="pond"></div>
+
+<script>
+function showMiniGames(){
+ document.getElementById("mainMenu").style.display = "none";
+ document.getElementById("miniGames").style.display = "block";
+}
+function showMenu(){
+ document.getElementById("miniGames").style.display = "none";
+ document.getElementById("mainMenu").style.display = "block";
+}
+</script>
 </body>
 </html>
